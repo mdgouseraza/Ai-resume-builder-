@@ -22,8 +22,8 @@
       
       <nav class="nav-menu">
         <div class="nav-item active" data-target="landing-view">
-          <i data-lucide="globe"></i>
-          <span>Welcome</span>
+          <i data-lucide="home"></i>
+          <span>Home</span>
         </div>
         <div class="nav-item" data-target="dashboard-view" id="nav-dashboard">
           <i data-lucide="layout-dashboard"></i>
@@ -95,7 +95,7 @@
       <!-- TOP APP HEADER -->
       <header class="app-header">
         <div class="header-title-area">
-          <h2 id="header-page-title">Welcome to OneStep</h2>
+          <h2 id="header-page-title">Home</h2>
         </div>
         <div class="header-actions">
           <button class="btn-secondary-outline" id="header-support-btn">
@@ -511,41 +511,6 @@
                 <button class="filter-btn" data-filter="ats">ATS Friendly</button>
                 <button class="filter-btn" data-filter="popular">Popular</button>
                 <button class="filter-btn" data-filter="creative">Creative</button>
-              </div>
-
-              <!-- Color Palette -->
-              <div class="color-palette-section">
-                <div class="section-label">Color</div>
-                <div class="color-palette">
-                  <button class="color-swatch active" data-color="soft" title="Soft">
-                    <div class="swatch-preview soft"></div>
-                    <span>Soft</span>
-                  </button>
-                  <button class="color-swatch" data-color="blue" title="Blue">
-                    <div class="swatch-preview blue"></div>
-                    <span>Blue</span>
-                  </button>
-                  <button class="color-swatch" data-color="green" title="Green">
-                    <div class="swatch-preview green"></div>
-                    <span>Green</span>
-                  </button>
-                  <button class="color-swatch" data-color="red" title="Red">
-                    <div class="swatch-preview red"></div>
-                    <span>Red</span>
-                  </button>
-                  <button class="color-swatch" data-color="purple" title="Purple">
-                    <div class="swatch-preview purple"></div>
-                    <span>Purple</span>
-                  </button>
-                  <button class="color-swatch" data-color="black" title="Black">
-                    <div class="swatch-preview black"></div>
-                    <span>Black</span>
-                  </button>
-                  <button class="color-swatch" data-color="minimal" title="Minimal">
-                    <div class="swatch-preview minimal"></div>
-                    <span>Minimal</span>
-                  </button>
-                </div>
               </div>
 
               <!-- Template Grid -->
@@ -1606,37 +1571,240 @@ Python, React, Node.js, AWS, Docker"></textarea>
     </div>
   </div>
 
-  <!-- Global Floating Chat Widget -->
+  <!-- Global Floating Support Center -->
   <div class="floating-chat-container">
     <button class="floating-chat-btn" id="btn-floating-chat-toggle" onclick="toggleFloatingChat()">
       <i data-lucide="message-circle"></i>
       <span class="chat-badge" id="floating-chat-badge" style="display: none;">2</span>
     </button>
     <div class="floating-chat-widget" id="floating-chat-widget">
-      <div class="floating-chat-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="coach-status-circle" style="background-color: var(--primary);"></div>
-          <strong>Support Chat</strong>
+      <!-- Tab Content Areas -->
+      <div class="floating-chat-content">
+        
+        <!-- Home Tab -->
+        <div class="tab-content active" id="tab-home">
+          <div class="tab-header">
+            <h3>Welcome to Support</h3>
+            <button class="btn-floating-action" onclick="toggleFloatingChat()" title="Close">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="tab-body">
+            <div class="support-welcome">
+              <p class="welcome-text">Hi! How can we help you today?</p>
+              <div class="search-box">
+                <input type="text" class="form-control" placeholder="Search for help...">
+                <i data-lucide="search" class="search-icon"></i>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <div class="action-card" onclick="handleHomeCardClick('chat')">
+                <i data-lucide="message-circle"></i>
+                <span>Chat with Support</span>
+              </div>
+              <div class="action-card" onclick="handleHomeCardClick('faq')">
+                <i data-lucide="book-open"></i>
+                <span>FAQs</span>
+              </div>
+              <div class="action-card" onclick="handleHomeCardClick('guides')">
+                <i data-lucide="file-text"></i>
+                <span>Guides</span>
+              </div>
+              <div class="action-card" onclick="handleHomeCardClick('tutorials')">
+                <i data-lucide="video"></i>
+                <span>Tutorials</span>
+              </div>
+            </div>
+            <div class="support-categories">
+              <h4>Support Categories</h4>
+              <div class="category-item" onclick="handleCategoryClick('Resume Builder')">
+                <i data-lucide="file-text"></i>
+                <span>Resume Builder</span>
+              </div>
+              <div class="category-item" onclick="handleCategoryClick('ATS Analyzer')">
+                <i data-lucide="scan-line"></i>
+                <span>ATS Analyzer</span>
+              </div>
+              <div class="category-item" onclick="handleCategoryClick('Company Prep')">
+                <i data-lucide="building"></i>
+                <span>Company Prep</span>
+              </div>
+              <div class="category-item" onclick="handleCategoryClick('Skill Roadmaps')">
+                <i data-lucide="map"></i>
+                <span>Skill Roadmaps</span>
+              </div>
+              <div class="category-item" onclick="handleCategoryClick('AI Career Coach')">
+                <i data-lucide="user"></i>
+                <span>Career Coach</span>
+              </div>
+              <div class="category-item" onclick="handleCategoryClick('Billing')">
+                <i data-lucide="credit-card"></i>
+                <span>Billing</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-floating-action" id="btn-open-full-chat" onclick="openFullChat()" title="Open Full Chat">
-            <i data-lucide="maximize-2"></i>
-          </button>
-          <button class="btn-floating-action" onclick="toggleFloatingChat()" title="Close">
-            <i data-lucide="x"></i>
-          </button>
+
+        <!-- Messages Tab -->
+        <div class="tab-content" id="tab-messages">
+          <div class="tab-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="coach-status-circle" style="background-color: var(--primary);"></div>
+              <strong>Support Chat</strong>
+            </div>
+            <button class="btn-floating-action" onclick="toggleFloatingChat()" title="Close">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="tab-body messages-body">
+            <div class="floating-chat-messages" id="floating-chat-messages-container">
+              <div class="chat-msg coach">
+                <p>Hello! How can our support team help you today?</p>
+                <span class="chat-msg-time">Just now</span>
+              </div>
+            </div>
+            <div class="floating-chat-input-area">
+              <input type="text" id="floating-chat-input-field" class="form-control" placeholder="Type a message...">
+              <button class="btn-primary-glow" id="btn-floating-chat-send" style="padding:8px 12px;" onclick="sendFloatingChatMessage()">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </div>
         </div>
+
+        <!-- Help Tab -->
+        <div class="tab-content" id="tab-help">
+          <div class="tab-header">
+            <h3>Help Center</h3>
+            <button class="btn-floating-action" onclick="toggleFloatingChat()" title="Close">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="tab-body">
+            <div class="search-box">
+              <input type="text" class="form-control" placeholder="Search articles...">
+              <i data-lucide="search" class="search-icon"></i>
+            </div>
+            <div class="help-sections">
+              <div class="help-section">
+                <h4>Getting Started</h4>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>How to create your first resume</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>To create your first resume, navigate to the Resume Builder section in the sidebar. Fill in your personal information, work experience, education, and skills. Use the AI Enhance button to improve your bullet points, then export to Word or PDF.</p>
+                  </div>
+                </div>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>Understanding ATS scoring</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>ATS scoring analyzes how well your resume matches job descriptions. Use the ATS Analyzer to paste job descriptions and get a compatibility score with keyword matching and improvement suggestions.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="help-section">
+                <h4>Account & Billing</h4>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>Upgrade to Premium</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>Premium members get unlimited AI enhancements, cover letter generator, custom roadmaps, and all designer templates. Click the Upgrade to Pro button in the header to upgrade your account.</p>
+                  </div>
+                </div>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>Manage subscription</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>Manage your subscription from your profile settings. You can view billing history, change plans, or cancel your subscription at any time.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="help-section">
+                <h4>Technical Support</h4>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>Export issues</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>If you're having trouble exporting, try using a different browser or clearing your cache. For persistent issues, contact support at support@onestep.ai</p>
+                  </div>
+                </div>
+                <div class="help-item" onclick="toggleHelpArticle(this)">
+                  <span>Template customization</span>
+                  <i data-lucide="chevron-right"></i>
+                  <div class="help-article-content">
+                    <p>Templates can be customized using the design panel. Change colors, fonts, and layouts to match your preferences. Premium members have access to more customization options.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Tab -->
+        <div class="tab-content" id="tab-news">
+          <div class="tab-header">
+            <h3>News</h3>
+            <button class="btn-floating-action" onclick="toggleFloatingChat()" title="Close">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="tab-body">
+            <div class="news-section">
+              <h4>Latest from Team OneStep</h4>
+              <div class="news-card">
+                <div class="news-icon">
+                  <i data-lucide="sparkles"></i>
+                </div>
+                <div class="news-content">
+                  <h5>New Feature: AI Resume Writer</h5>
+                  <p>Let AI write your resume or cover letter in seconds with our new OpenAI integration.</p>
+                  <span class="news-date">Just now</span>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-icon">
+                  <i data-lucide="rocket"></i>
+                </div>
+                <div class="news-content">
+                  <h5>New Templates Added</h5>
+                  <p>5 new professional templates now available for Premium users.</p>
+                  <span class="news-date">2 days ago</span>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="news-icon">
+                  <i data-lucide="zap"></i>
+                </div>
+                <div class="news-content">
+                  <h5>Performance Improvements</h5>
+                  <p>Faster load times and smoother experience across all features.</p>
+                  <span class="news-date">1 week ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="floating-chat-messages" id="floating-chat-messages-container">
-        <div class="chat-msg coach">
-          <p>Hello! How can our support team help you today?</p>
-          <span class="chat-msg-time">Just now</span>
-        </div>
-      </div>
-      <div class="floating-chat-input-area">
-        <input type="text" id="floating-chat-input-field" class="form-control" placeholder="Type a message...">
-        <button class="btn-primary-glow" id="btn-floating-chat-send" style="padding:8px 12px;" onclick="sendFloatingChatMessage()">
-          <i data-lucide="send"></i>
+
+      <!-- Bottom Navigation -->
+      <div class="floating-chat-nav">
+        <button class="nav-tab active" data-tab="home" onclick="switchToTab('home')">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </button>
+        <button class="nav-tab" data-tab="messages" onclick="switchToTab('messages')">
+          <i data-lucide="message-circle"></i>
+          <span>Messages</span>
+        </button>
+        <button class="nav-tab" data-tab="help" onclick="switchToTab('help')">
+          <i data-lucide="help-circle"></i>
+          <span>Help</span>
+        </button>
+        <button class="nav-tab" data-tab="news" onclick="switchToTab('news')">
+          <i data-lucide="newspaper"></i>
+          <span>News</span>
         </button>
       </div>
     </div>

@@ -1313,25 +1313,39 @@ function initTemplateBrowser() {
     card.addEventListener('click', () => {
       const template = card.dataset.template;
       
-      // Update active state
-      templateCards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
+      // Add switching animation to all cards
+      templateCards.forEach(c => c.classList.add('switching'));
+      
+      setTimeout(() => {
+        // Remove switching animation
+        templateCards.forEach(c => c.classList.remove('switching'));
+        
+        // Update active state
+        templateCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        
+        // Add selected animation pulse
+        card.classList.add('selected');
+        setTimeout(() => {
+          card.classList.remove('selected');
+        }, 500);
 
-      // Update preview
-      const paper = document.getElementById('resume-paper-target');
-      if (paper) {
-        paper.className = `resume-paper template-${template}`;
-      }
+        // Update preview
+        const paper = document.getElementById('resume-paper-target');
+        if (paper) {
+          paper.className = `resume-paper template-${template}`;
+        }
 
-      // Update dropdown
-      const selector = document.getElementById('template-selector');
-      if (selector) {
-        selector.value = template;
-      }
+        // Update dropdown
+        const selector = document.getElementById('template-selector');
+        if (selector) {
+          selector.value = template;
+        }
 
-      // Save preference
-      localStorage.setItem('onestep_resume_template', template);
-      renderActiveResume();
+        // Save preference
+        localStorage.setItem('onestep_resume_template', template);
+        renderActiveResume();
+      }, 300);
     });
   });
 

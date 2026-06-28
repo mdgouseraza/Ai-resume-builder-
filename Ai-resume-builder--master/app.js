@@ -86,17 +86,31 @@ function navigateTo(viewId) {
     }
   });
 
-  // Toggle page visibility
+  // Toggle page visibility with premium transitions
   const views = document.querySelectorAll(".page-view, .page-view-flex");
-  views.forEach(view => {
-    if (view.id === viewId) {
-      view.classList.add("active");
-      // Animate enter
-      view.style.animation = "fadeIn 0.25s forwards";
-    } else {
-      view.classList.remove("active");
-    }
-  });
+  const currentView = document.querySelector(".page-view.active, .page-view-flex.active");
+  const targetView = document.getElementById(viewId);
+
+  if (currentView && currentView.id !== viewId) {
+    // Animate current view out
+    currentView.classList.remove("active");
+    currentView.classList.add("exit");
+    
+    setTimeout(() => {
+      currentView.classList.remove("exit");
+    }, 600);
+  }
+
+  if (targetView) {
+    // Animate target view in
+    targetView.classList.add("enter");
+    targetView.classList.add("active");
+    
+    setTimeout(() => {
+      targetView.classList.remove("enter");
+      targetView.classList.add("active");
+    }, 50);
+  }
 
   // Scroll main view pane back to top
   document.getElementById("main-content").scrollTop = 0;

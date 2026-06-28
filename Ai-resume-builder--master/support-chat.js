@@ -431,9 +431,29 @@ function handleFloatingSend() {
 function toggleSupportFloatingChat() {
   const widget = document.getElementById("floating-chat-widget");
   const badgeEl = document.getElementById("floating-chat-badge");
+  const toggleBtn = document.getElementById("btn-floating-chat-toggle");
   
   if (widget) {
     const isActive = widget.classList.toggle("active");
+    
+    // Change launcher icon based on state
+    if (toggleBtn) {
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        if (isActive) {
+          // Widget is open - show X icon
+          icon.setAttribute('data-lucide', 'x');
+        } else {
+          // Widget is closed - show message-circle icon
+          icon.setAttribute('data-lucide', 'message-circle');
+        }
+        // Re-initialize lucide icons
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
+      }
+    }
+    
     // Clear unread badge when opened
     if (isActive) {
       supportUnreadCount = 0;
@@ -444,8 +464,128 @@ function toggleSupportFloatingChat() {
   }
 }
 
+// Tab Switching Function
+function switchToTab(tabName, categoryFilter = null) {
+  // Get current active tab
+  const currentActiveTab = document.querySelector('.tab-content.active');
+  
+  // Hide all tab contents with exit animation
+  const tabContents = document.querySelectorAll('.tab-content');
+  tabContents.forEach(content => {
+    if (content.classList.contains('active')) {
+      content.classList.add('exit');
+      content.classList.remove('active');
+      setTimeout(() => {
+        content.classList.remove('exit');
+      }, 400);
+    }
+  });
+
+  // Remove active class from all nav tabs
+  const navTabs = document.querySelectorAll('.nav-tab');
+  navTabs.forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  // Show selected tab content with enter animation
+  setTimeout(() => {
+    const selectedTab = document.getElementById(`tab-${tabName}`);
+    if (selectedTab) {
+      selectedTab.classList.add('enter');
+      selectedTab.classList.add('active');
+      
+      setTimeout(() => {
+        selectedTab.classList.remove('enter');
+      }, 400);
+    }
+
+    // Add active class to selected nav tab
+    const selectedNavTab = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+    if (selectedNavTab) {
+      selectedNavTab.classList.add('active');
+    }
+
+    // If category filter is provided, filter help articles
+    if (categoryFilter && tabName === 'help') {
+      filterHelpArticles(categoryFilter);
+    }
+  }, 400);
+}
+
+// Filter help articles by category
+function filterHelpArticles(category) {
+  const helpItems = document.querySelectorAll('.help-item');
+  helpItems.forEach(item => {
+    const text = item.querySelector('span').textContent.toLowerCase();
+    const categoryLower = category.toLowerCase();
+    
+    // Simple matching logic - can be enhanced
+    let shouldShow = false;
+    if (categoryLower.includes('resume') && text.includes('resume')) shouldShow = true;
+    if (categoryLower.includes('ats') && text.includes('ats')) shouldShow = true;
+    if (categoryLower.includes('company') && text.includes('company')) shouldShow = true;
+    if (categoryLower.includes('roadmap') && text.includes('roadmap')) shouldShow = true;
+    if (categoryLower.includes('coach') && text.includes('coach')) shouldShow = true;
+    if (categoryLower.includes('billing') && (text.includes('premium') || text.includes('subscription'))) shouldShow = true;
+    
+    item.style.display = shouldShow ? 'flex' : 'none';
+  });
+}
+
+// Handle home section card clicks
+function handleHomeCardClick(cardType) {
+  switch(cardType) {
+    case 'chat':
+      switchToTab('messages');
+      break;
+    case 'faq':
+      switchToTab('help');
+      break;
+    case 'guides':
+      switchToTab('help');
+      break;
+    case 'tutorials':
+      switchToTab('help');
+      break;
+  }
+}
+
+// Handle support category clicks
+function handleCategoryClick(category) {
+  switchToTab('help', category);
+}
+
+// Handle help article clicks - expand/collapse
+function toggleHelpArticle(element) {
+  const content = element.querySelector('.help-article-content');
+  if (content) {
+    const isExpanded = element.classList.toggle('expanded');
+    content.classList.toggle('expanded');
+    
+    if (isExpanded) {
+      // Expand with animation
+      content.style.maxHeight = content.scrollHeight + 'px';
+      content.style.opacity = '0';
+      setTimeout(() => {
+        content.style.opacity = '1';
+      }, 100);
+    } else {
+      // Collapse with animation
+      content.style.opacity = '0';
+      setTimeout(() => {
+        content.style.maxHeight = '0';
+      }, 200);
+    }
+  }
+}
+
 // Attach functions to global scope
 window.getSupportResponse = getSupportChatbotResponse;
 window.toggleFloatingChat = toggleSupportFloatingChat;
 window.initSupportChatBot = initAdvancedSupportChat;
 window.supportAnalytics = supportAnalytics;
+window.switchToTab = switchToTab;
+window.sendFloatingChatMessage = handleFloatingSend;
+window.handleHomeCardClick = handleHomeCardClick;
+window.handleCategoryClick = handleCategoryClick;
+window.toggleHelpArticle = toggleHelpArticle;
